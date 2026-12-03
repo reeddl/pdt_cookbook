@@ -12,6 +12,8 @@ import { LikeButton } from "@/components/likes/LikeButton";
 import { buildCommentTree } from "@/lib/commentTree";
 import { CommentThread } from "@/components/comments/CommentThread";
 import { ReviewPanel } from "@/components/recipes/ReviewPanel";
+import { CopyForAiButton } from "@/components/recipes/CopyForAiButton";
+import { formatRecipeForAi } from "@/lib/recipe-copy/format";
 
 export default async function RecipeDetailPage({
   params,
@@ -129,6 +131,10 @@ export default async function RecipeDetailPage({
           )}
           {approved && !preview ? <LikeButton recipeId={recipe.id} isLiked={Boolean(like)} likeCount={likeCount} /> : <span className="whitespace-nowrap text-body-regular text-text-secondary">♡ {likeCount}</span>}
         </div>
+      </div>
+
+      <div className="mt-4">
+        <CopyForAiButton text={formatRecipeForAi(recipe)} className="max-sm:w-full" />
       </div>
 
       <div className="mt-8 grid gap-8 sm:grid-cols-[1fr_2fr]">
