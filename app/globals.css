@@ -1,22 +1,20 @@
 @import "../styles/globals.css";
 
-/* --- Hexagon loading animation --------------------------------------- */
+/* --- Sine wave loading animation ------------------------------------- */
 
-/* Rest, turn a sixth of a revolution (brightening on the way), rest. */
-@keyframes pdt-hex-turn {
-  0%,
-  10% {
-    transform: rotate(0deg);
-    opacity: 0.5;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+/* Slide left by exactly one wavelength (50 of the loader's 100 units), so
+   the loop has no visible seam; the opacity swell keeps it breathing. */
+@keyframes pdt-wave-flow {
+  0% {
+    transform: translateX(0);
+    opacity: 0.55;
   }
-  32% {
+  50% {
     opacity: 1;
   }
-  55%,
   100% {
-    transform: rotate(60deg);
-    opacity: 0.5;
+    transform: translateX(-50px);
+    opacity: 0.55;
   }
 }
 
@@ -26,11 +24,10 @@
   }
 }
 
-/* Each ring turns around its own centre rather than the SVG origin. */
-.pdt-hex {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pdt-hex-turn 1.8s infinite;
+/* Inside an SVG, px in a transform are the viewBox's own units. */
+.pdt-wave {
+  transform-box: view-box;
+  animation: pdt-wave-flow 1.6s linear infinite;
 }
 
 .pdt-spin {
@@ -38,8 +35,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Hold the rings still and let the label carry the message. */
-  .pdt-hex {
+  /* Hold the waves still and let the label carry the message. */
+  .pdt-wave {
     animation: none;
   }
   /* The spinner still turns — it is the only "working on it" signal on a
