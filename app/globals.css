@@ -1,33 +1,9 @@
 @import "../styles/globals.css";
 
-/* --- Sine wave loading animation ------------------------------------- */
-
-/* Slide left by exactly one wavelength (50 of the loader's 100 units), so
-   the loop has no visible seam; the opacity swell keeps it breathing. */
-@keyframes pdt-wave-flow {
-  0% {
-    transform: translateX(0);
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(-50px);
-    opacity: 0.55;
-  }
-}
-
 @keyframes pdt-spin {
   to {
     transform: rotate(360deg);
   }
-}
-
-/* Inside an SVG, px in a transform are the viewBox's own units. */
-.pdt-wave {
-  transform-box: view-box;
-  animation: pdt-wave-flow 1.6s linear infinite;
 }
 
 .pdt-spin {
@@ -35,10 +11,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Hold the waves still and let the label carry the message. */
-  .pdt-wave {
-    animation: none;
-  }
   /* The spinner still turns — it is the only "working on it" signal on a
      disabled button — just slowly enough not to be distracting. */
   .pdt-spin {
