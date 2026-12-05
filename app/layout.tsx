@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { DirectionProvider } from "@/components/foundations/direction/direction";
@@ -18,6 +18,12 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Cookbook",
   description: "A private recipe collection",
+};
+
+// "cover" lets the phone tab bar pad itself clear of the iPhone home indicator
+// via env(safe-area-inset-bottom); without it that inset always reads 0.
+export const viewport: Viewport = {
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
