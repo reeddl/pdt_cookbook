@@ -1,5 +1,5 @@
-import { HexLoader } from "@/components/brand/HexLoader";
+import { WaveLoader } from "@/components/brand/WaveLoader";
 
 export default function Loading() {
-  return <HexLoader />;
+  return <WaveLoader />;
 }

@@ -1,36 +1,9 @@
 @import "../styles/globals.css";
 
-/* --- Hexagon loading animation --------------------------------------- */
-
-/* Rest, turn a sixth of a revolution (brightening on the way), rest. */
-@keyframes pdt-hex-turn {
-  0%,
-  10% {
-    transform: rotate(0deg);
-    opacity: 0.5;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  32% {
-    opacity: 1;
-  }
-  55%,
-  100% {
-    transform: rotate(60deg);
-    opacity: 0.5;
-  }
-}
-
 @keyframes pdt-spin {
   to {
     transform: rotate(360deg);
   }
-}
-
-/* Each ring turns around its own centre rather than the SVG origin. */
-.pdt-hex {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pdt-hex-turn 1.8s infinite;
 }
 
 .pdt-spin {
@@ -38,10 +11,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Hold the rings still and let the label carry the message. */
-  .pdt-hex {
-    animation: none;
-  }
   /* The spinner still turns — it is the only "working on it" signal on a
      disabled button — just slowly enough not to be distracting. */
   .pdt-spin {
