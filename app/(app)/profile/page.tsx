@@ -9,6 +9,7 @@ import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { ProfileDetails } from "@/components/profile/ProfileDetails";
 import { getFamilyMembers, getBigChain, getLittlesTree } from "@/lib/family";
 import { getMemberProfile } from "@/lib/profile";
+import { PhoneAccountSection } from "@/components/account/PhoneAccountSection";
 
 export default async function ProfilePage({
   searchParams,
@@ -102,6 +103,8 @@ export default async function ProfilePage({
         </Link>
         .
       </p>
+
+      <PhoneAccountSection role={session.user.role} />
     </div>
   );
 }

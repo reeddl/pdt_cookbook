@@ -9,7 +9,17 @@ import { cn } from "@/lib/cn";
  * on phones they fold behind a menu button into a full-width panel of
  * thumb-sized rows, instead of wrapping into two or three cramped lines.
  */
-export function HeaderMenu({ children }: { children: React.ReactNode }) {
+export function HeaderMenu({
+  children,
+  phone = true,
+}: {
+  children: React.ReactNode;
+  /**
+   * Show the menu button on phones. Off when the bottom tab bar covers these
+   * links on phones; the links then show from `sm` up only.
+   */
+  phone?: boolean;
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -20,6 +30,10 @@ export function HeaderMenu({ children }: { children: React.ReactNode }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  if (!phone) {
+    return <div className="hidden flex-wrap items-center gap-4 text-body-regular sm:flex">{children}</div>;
+  }
 
   return (
     <>
